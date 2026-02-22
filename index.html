@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>COCOVIATOR · SIMPLE · SPLIT OR STEAL</title><style>/* same base */ *{margin:0;padding:0;box-sizing:border-box;} body{background:radial-gradient(circle at 30%20%,#0b0d1e,#020514); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:'Segoe UI','Orbitron',sans-serif; padding:20px;} .game-area{max-width:1200px;width:100%;background:rgba(8,15,26,0.8);backdrop-filter:blur(10px);border:3px solid #0ff;border-radius:70px;padding:30px 25px;box-shadow:0 0 40px #0ff, inset 0 0 20px #00b8b8;} h1{text-align:center;font-size:3.5rem;font-weight:800;letter-spacing:6px;color:white;text-shadow:0 0 10px cyan,0 0 30px blue,0 0 60px darkblue;margin-bottom:5px;} .badge{text-align:center;font-size:1.5rem;color:#ffdb9d;text-shadow:0 0 8px orange;margin-bottom:15px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap;} .unpredictable-tag{background:linear-gradient(45deg,#ff00aa,#ffaa00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:bold;font-size:1.8rem;text-shadow:0 0 15px magenta;margin-bottom:10px;} .escrow{background:#0a1424;border-radius:50px;padding:12px 30px;display:inline-block;margin:0 auto 25px;border:2px solid gold;box-shadow:0 0 25px gold;font-weight:bold;color:#ffd966;font-size:1.4rem;} .pool-info{background:#1e2a3a;border-radius:40px;padding:12px 30px;margin:10px auto 25px;border:2px solid cyan;box-shadow:0 0 15px cyan;font-size:1.6rem;color:#aaffee;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;} .players-container{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin:30px 0;} .player{flex:1 1 350px;background:#0e1a2b;border-radius:60px;padding:30px 20px;border:3px solid;transition:0.3s;text-align:center;} .player.blue{border-color:#00a6ff;box-shadow:0 0 40px #00a6ff,inset 0 0 15px #0044ff;} .player.red{border-color:#ff5f5f;box-shadow:0 0 40px #ff5f5f,inset 0 0 15px #b30000;} .player-name{font-size:2.8rem;font-weight:700;margin-bottom:20px;} .choice-buttons{display:flex;gap:20px;justify-content:center;margin:20px 0;} .choice-btn{background:transparent;border:3px solid;border-radius:60px;padding:16px 30px;font-size:2rem;font-weight:bold;color:white;cursor:pointer;transition:0.2s;} .choice-btn.blue{border-color:cyan;} .choice-btn.red{border-color:#f66;} .choice-btn.selected{background:rgba(0,255,255,0.3);} .choice-btn:disabled{opacity:0.3;cursor:not-allowed;} .status-row{display:flex;justify-content:center;gap:40px;margin:30px 0 20px;flex-wrap:wrap;} .timer-box{background:#0f1a24;border-radius:40px;padding:15px 35px;border:2px solid #ffbb33;box-shadow:0 0 25px #ffbb33;} .timer{font-size:4rem;font-family:monospace;color:#ffd966;} .seed{font-size:1.5rem;background:#1c2a3c;padding:10px 25px;border-radius:40px;border:1px solid gray;} .risk-factor{font-size:2.2rem;background:#2a1e2e;padding:10px 30px;border-radius:60px;border:2px solid #ff9900;box-shadow:0 0 20px #ff9900;color:#ffc107;} .result{background:#051520;border-radius:70px;padding:25px;margin:30px 0 20px;border:3px solid #fff700;box-shadow:0 0 40px #fff700;font-size:2.5rem;text-align:center;color:white;} .public-verdict{background:#0c1a2a;border-radius:40px;padding:15px;margin:15px auto 20px;border:2px solid #ff66aa;box-shadow:0 0 25px #ff66aa;font-size:1.8rem;color:#ffb3ff;text-align:center;} .new-round-btn{background:#22ff88;border:none;color:black;font-size:2.5rem;font-weight:bold;padding:20px 50px;border-radius:70px;cursor:pointer;box-shadow:0 0 40px #22ff88;transition:0.2s;margin-top:10px;} .new-round-btn:hover{background:#66ffaa;} .footer{display:flex;justify-content:center;}</style>
+</head>
+<body>
+<div class="game-area">
+  <h1>🥥 COCOVIATOR</h1>
+  <div class="badge"><span>🟢 SIMPLE · ECONOMY ARENA</span><span>100 vs 100</span><span>⏱️ 10 SEC</span></div>
+  <div class="unpredictable-tag">⚡ SPLIT OR STEAL · PURE PSYCHOLOGY ⚡</div>
+  <div style="text-align:center;"><span class="escrow">🔒 ESCROW LOCKED · HIDDEN RISK MULTIPLIER</span></div>
+  <div class="pool-info"><span>💰 TOTAL POOL: 200</span><span>⚖️ COMMISSION: 10%</span><span>🏆 WINNER TAKES: 180</span></div>
+  <div class="players-container">
+    <div class="player blue"><div class="player-name">🔵 BLUE</div><div class="choice-buttons"><button class="choice-btn blue" id="blueSplit">SPLIT</button><button class="choice-btn blue" id="blueSteal">STEAL</button></div><div id="blueChoiceDisplay" style="font-size:1.8rem; color:cyan;">⏳</div></div>
+    <div class="player red"><div class="player-name">🔴 RED</div><div class="choice-buttons"><button class="choice-btn red" id="redSplit">SPLIT</button><button class="choice-btn red" id="redSteal">STEAL</button></div><div id="redChoiceDisplay" style="font-size:1.8rem; color:pink;">⏳</div></div>
+  </div>
+  <div class="status-row"><div class="timer-box"><span class="timer" id="timerLabel">10.0s</span></div><div class="seed" id="seedDisplay">🌱 SEED: ???</div><div class="risk-factor" id="riskDisplay">🎲 RISK: ???</div></div>
+  <div class="result" id="resultDisplay">⚔️ BATTLE IN PROGRESS</div>
+  <div class="public-verdict" id="publicVerdict">👁️ PUBLIC VERDICT: awaiting outcome</div>
+  <div class="footer"><button class="new-round-btn" id="newRoundBtn">🔄 NEW ROUND</button></div>
+</div>
+<script>
+(function() {
+  const blueSplit=document.getElementById('blueSplit'), blueSteal=document.getElementById('blueSteal');
+  const redSplit=document.getElementById('redSplit'), redSteal=document.getElementById('redSteal');
+  const blueChoiceDisplay=document.getElementById('blueChoiceDisplay'), redChoiceDisplay=document.getElementById('redChoiceDisplay');
+  const timerLabel=document.getElementById('timerLabel'), seedDisplay=document.getElementById('seedDisplay'), riskDisplay=document.getElementById('riskDisplay');
+  const resultDisplay=document.getElementById('resultDisplay'), publicVerdict=document.getElementById('publicVerdict'), newRoundBtn=document.getElementById('newRoundBtn');
+  let gameActive=false, timeLeft=10.0, timerInterval=null;
+  let blueChoice=null, redChoice=null; // 'split' or 'steal'
+  let seed=0, riskMultiplier=0;
+  const TOTAL_POOL=200, WINNER=180;
+
+  function disableButtons() {
+    [blueSplit, blueSteal, redSplit, redSteal].forEach(b=>b.disabled=true);
+  }
+  function enableButtons() {
+    [blueSplit, blueSteal, redSplit, redSteal].forEach(b=>b.disabled=false);
+    blueChoice=null; redChoice=null;
+    blueChoiceDisplay.textContent='⏳'; redChoiceDisplay.textContent='⏳';
+  }
+
+  function generateHidden() {
+    seed = Math.floor(Math.random()*1000000);
+    riskMultiplier = 0.5 + Math.random()*2.0; // hidden risk for both steal
+  }
+
+  function decideWinner() {
+    if(blueChoice==='split' && redChoice==='split') {
+      // small gain comparison: use hidden seed to decide (simulate random)
+      return seed%2===0?'🔵 BLUE':'🔴 RED';
+    } else if(blueChoice==='steal' && redChoice==='split') {
+      return '🔵 BLUE';
+    } else if(blueChoice==='split' && redChoice==='steal') {
+      return '🔴 RED';
+    } else { // both steal
+      // apply risk multiplier: generate random scores based on risk
+      let blueScore = Math.random() * riskMultiplier;
+      let redScore = Math.random() * riskMultiplier;
+      return blueScore > redScore ? '🔵 BLUE' : '🔴 RED';
+    }
+  }
+
+  function endGame() {
+    if(!gameActive) return;
+    gameActive=false; clearInterval(timerInterval); disableButtons();
+    let winner = decideWinner();
+    resultDisplay.innerHTML = `🏆 ${winner} WINS · +${WINNER}💰`;
+    riskDisplay.innerHTML = `🎲 RISK: ${riskMultiplier.toFixed(3)}`;
+    let verdict = `BLUE chose ${blueChoice}, RED chose ${redChoice}. `;
+    if(blueChoice==='steal' && redChoice==='steal') verdict += `Risk multiplier applied.`;
+    publicVerdict.innerHTML = `👁️ VERDICT: ${winner} · ${verdict}`;
+  }
+
+  function tickTimer() {
+    if(!gameActive) return;
+    timeLeft-=0.1;
+    if(timeLeft<=0.0) { timeLeft=0.0; timerLabel.textContent='0.0s'; endGame(); }
+    else timerLabel.textContent=timeLeft.toFixed(1)+'s';
+  }
+
+  function newRound() {
+    clearInterval(timerInterval); gameActive=true; timeLeft=10.0;
+    generateHidden(); enableButtons();
+    seedDisplay.textContent=`🌱 SEED: ${seed}`;
+    riskDisplay.innerHTML='🎲 RISK: ???';
+    resultDisplay.innerHTML='⚔️ BATTLE IN PROGRESS';
+    publicVerdict.innerHTML='👁️ PUBLIC VERDICT: awaiting outcome';
+    timerLabel.textContent='10.0s';
+    timerInterval=setInterval(tickTimer,100);
+  }
+
+  blueSplit.addEventListener('click',()=>{ if(!gameActive||blueChoice) return; blueChoice='split'; blueChoiceDisplay.textContent='✅ SPLIT'; blueSplit.disabled=true; blueSteal.disabled=true; });
+  blueSteal.addEventListener('click',()=>{ if(!gameActive||blueChoice) return; blueChoice='steal'; blueChoiceDisplay.textContent='✅ STEAL'; blueSplit.disabled=true; blueSteal.disabled=true; });
+  redSplit.addEventListener('click',()=>{ if(!gameActive||redChoice) return; redChoice='split'; redChoiceDisplay.textContent='✅ SPLIT'; redSplit.disabled=true; redSteal.disabled=true; });
+  redSteal.addEventListener('click',()=>{ if(!gameActive||redChoice) return; redChoice='steal'; redChoiceDisplay.textContent='✅ STEAL'; redSplit.disabled=true; redSteal.disabled=true; });
+  newRoundBtn.addEventListener('click',newRound);
+  newRound();
+})();
+</script>
+</body>
+</html>
